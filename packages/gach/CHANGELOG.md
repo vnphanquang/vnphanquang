@@ -1,5 +1,11 @@
 # @vnphanquang/gach
 
+## 2.1.1
+
+### Patch Changes
+
+- [`94b82e0`](https://github.com/vnphanquang/vnphanquang/commit/94b82e0a1bedbb53363e26c44191945b0b29e921) Thanks [@vnphanquang](https://github.com/vnphanquang)! - correct top-level docs for new `QuickNavPopup` component
+
 ## 2.1.0
 
 ### Minor Changes
