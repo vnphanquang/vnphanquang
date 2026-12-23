@@ -1,5 +1,11 @@
 # @vnphanquang/gach
 
+## 2.1.0
+
+### Minor Changes
+
+- [`3a56452`](https://github.com/vnphanquang/vnphanquang/commit/3a564527d9c14ab00b77f0b4f29025311f375d24) Thanks [@vnphanquang](https://github.com/vnphanquang)! - zero-js quick-nav-popup component (with scroll-to-top button)
+
 ## 2.0.2
 
 ### Patch Changes
