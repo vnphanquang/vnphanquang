@@ -17,6 +17,9 @@ export interface QuickNavPopupProps extends HTMLAttributes<HTMLElement> {
 	end: QuickNavItem[];
 }
 
-/** top loading bar, similar to one seen on github */
+/**
+ * quick navigation popup at the bottom center when scrolling pass 20% of the page;
+ * contains a scroll-to-top button
+ */
 declare const QuickNavPopup: Component<QuickNavPopupProps>;
 export default QuickNavPopup;
