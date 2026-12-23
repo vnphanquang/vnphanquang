@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Toc } from '@svelte-put/toc';
 	import { error } from '@sveltejs/kit';
-	import { PageMetadata } from '@vnphanquang/gach/metadata';
 	import { QuickNavPopup } from '@vnphanquang/gach/components';
+	import { PageMetadata } from '@vnphanquang/gach/metadata';
 	import { Markdown } from '@vnphanquang/markdown/svelte';
 
 	import { getNextRelevantBlogPost, loadBlogPost } from '#data/posts';
@@ -50,8 +50,6 @@
 
 	const toc = $derived(new Toc({ ...post.toc }));
 </script>
-
-<svelte:window onscroll={onScroll} />
 
 <PageMetadata
 	breadcrumbs={crumbs}
