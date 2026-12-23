@@ -3,7 +3,7 @@
 	import { translations } from '#data/translations';
 	import { formatDateForBlog } from '#lib/utils/datetime';
 
-	let { post, href }: { post: Omit<BlogPost, 'content'>; href: string } = $props();
+	let { post, href }: { post: Omit<BlogPost, 'content' | 'toc'>; href: string } = $props();
 
 	let t = $derived(translations[post.metadata.language]);
 </script>

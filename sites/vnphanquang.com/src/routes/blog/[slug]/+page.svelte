@@ -2,6 +2,7 @@
 	import { Toc } from '@svelte-put/toc';
 	import { error } from '@sveltejs/kit';
 	import { PageMetadata } from '@vnphanquang/gach/metadata';
+	import { QuickNavPopup } from '@vnphanquang/gach/components';
 	import { Markdown } from '@vnphanquang/markdown/svelte';
 
 	import { getNextRelevantBlogPost, loadBlogPost } from '#data/posts';
@@ -9,7 +10,6 @@
 	import { translations } from '#data/translations';
 	import { BlueskyComments } from '#lib/bluesky/components/comments';
 	import { BlogPostItem } from '#lib/components/blog-post-item';
-	import { BlogPostQuickNav } from '#lib/components/blog-post-quick-nav';
 	import { Breadcrumbs, defineCrumbs } from '#lib/components/breadcrumbs';
 	import { SocialShare } from '#lib/components/social-share';
 	import { TableOfContents } from '#lib/components/table-of-contents';
@@ -49,13 +49,6 @@
 	let t = $derived(translations[post.metadata.language]);
 
 	const toc = $derived(new Toc({ ...post.toc }));
-
-	let contentEl: HTMLElement | undefined = $state(undefined);
-	let showQuickNav = $state(false);
-	function onScroll() {
-		if (!contentEl || !window) return;
-		showQuickNav = window.scrollY > contentEl.offsetTop;
-	}
 </script>
 
 <svelte:window onscroll={onScroll} />
@@ -114,7 +107,7 @@
 		<div class="read grid gap-10">
 			<!-- post content -->
 			{#key post.metadata.slug}
-				<section class="content md" id="content" bind:this={contentEl}>
+				<section class="content md" id="content">
 					<Markdown codeless={post.metadata.codeless}>
 						<post.content />
 					</Markdown>
@@ -190,7 +183,16 @@
 		<BlueskyComments linkage={post.metadata.blueskyPost} />
 	{/if}
 </main>
-<BlogPostQuickNav visible={showQuickNav} />
+<QuickNavPopup
+	start={[
+		{ href: '#share', aria: 'Share', iconClass: 'i-[ph--share-fat]' },
+		{ href: '#toc', aria: 'Table of Contents', iconClass: 'i-[ph--list-magnifying-glass]' },
+	]}
+	end={[
+		{ href: '#read-more', aria: 'Read more', iconClass: 'i-[ph--newspaper-clipping]' },
+		{ href: '#comments', aria: 'Comments', iconClass: 'i-[ph--chat-dots]' },
+	]}
+/>
 
 <style>
 	@import '@vnphanquang/gach/styles/custom-medias';
