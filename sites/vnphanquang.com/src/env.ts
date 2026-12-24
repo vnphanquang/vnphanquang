@@ -1,7 +1,7 @@
 import { defineEnvVars } from '@sveltejs/kit/env';
 import * as v from 'valibot';
 
-import { building, dev } from '$app/env';
+import { dev } from '$app/env';
 
 const UmamiScriptRootSchema = v.pipe(
 	v.string(),
@@ -16,25 +16,26 @@ export const variables = defineEnvVars({
 		schema: v.optional(v.string(), 'color-scheme'),
 		description: 'cookie name to store color-scheme user preference',
 	},
-	UMAMI_SCRIPT_ROOT: {
+	UMAMI_ROOT: {
 		public: true,
-		schema:
-			building || dev
-				? v.optional(
-						v.union([
-							v.pipe(
-								v.literal(''),
-								v.transform((v) => v || undefined),
-							),
-							UmamiScriptRootSchema,
-						]),
-					)
-				: UmamiScriptRootSchema,
+		static: true,
+		schema: dev
+			? v.optional(
+					v.union([
+						v.pipe(
+							v.literal(''),
+							v.transform((v) => v || undefined),
+						),
+						UmamiScriptRootSchema,
+					]),
+				)
+			: UmamiScriptRootSchema,
 		description: 'umami client script root url, leave blank to skip umami',
 	},
 	UMAMI_WEBSITE_ID: {
 		public: true,
-		schema: building || dev ? v.optional(v.string()) : v.string(),
+		static: true,
+		schema: dev ? v.optional(v.string()) : v.string(),
 		description: 'umami website ID, leave blank to skip umami',
 	},
 });

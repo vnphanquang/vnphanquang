@@ -15,7 +15,7 @@ import pkg from './package.json' with { type: 'json' };
 const commitHash = child_process.execSync('git rev-parse --short HEAD').toString().trim();
 
 export default defineConfig(({ mode }) => {
-	const env = loadEnv(mode, process.cwd(), 'UMAMI_SCRIPT_ROOT');
+	const env = loadEnv(mode, process.cwd(), 'UMAMI_ROOT');
 	return {
 		devtools: { apply: 'serve' },
 		server: {
@@ -51,7 +51,7 @@ export default defineConfig(({ mode }) => {
 				},
 				csp: {
 					directives: {
-						'frame-ancestors': ['self', env.UMAMI_SCRIPT_ROOT].filter(Boolean) as [
+						'frame-ancestors': ['self', env.UMAMI_ROOT].filter(Boolean) as [
 							'self',
 							`${string}.${string}`,
 						],
